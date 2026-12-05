@@ -11,7 +11,7 @@ export default function AppLayout({
   return (
     <SidebarProvider>
       <MainSidebar menu={SidebarMenuList} />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <div
           className="no-scrollbar relative h-full grow overflow-auto rounded-xl"
           style={{

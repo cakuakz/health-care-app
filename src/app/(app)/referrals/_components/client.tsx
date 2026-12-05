@@ -84,7 +84,7 @@ export default function ReferralClient() {
       <ScrollHorizontalButton onClick={scrollRight} position="right" />
 
       <PageHeader />
-      <MainContainer className="flex flex-col !p-0">
+      <MainContainer className="flex min-w-0 flex-col !p-0">
         {!isOnboarded && (
           <>
             <div className="fixed bottom-5 right-5 z-50">
@@ -106,7 +106,10 @@ export default function ReferralClient() {
           status={status}
           view={view}
         />
-        <div className="no-scrollbar relative w-full overflow-x-auto" ref={scrollContainerRef}>
+        <div
+          className="no-scrollbar relative w-full min-w-0 max-w-full overflow-x-auto"
+          ref={scrollContainerRef}
+        >
           <div className="flex w-full">
             {status === "outgoing" ? (
               <div className="w-max">
