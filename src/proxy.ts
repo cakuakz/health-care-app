@@ -2,21 +2,18 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "./lib/auth";
 
 export async function proxy(request: NextRequest) {
-  let accessToken;
+  let session;
 
   const { pathname } = request.nextUrl;
   const isAuthRoute = pathname === "/login" || pathname === "/register";
 
   try {
-    accessToken = await auth.api.getAccessToken({
-      body: {
-        providerId: "google",
-      },
+    session = await auth.api.getSession({
       headers: request.headers,
     });
   } catch (_e) {}
 
-  if (!accessToken) {
+  if (!session) {
     if (isAuthRoute) return NextResponse.next();
     return NextResponse.redirect(new URL("/login", request.url));
   }
@@ -29,5 +26,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|img|login|register).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|img).*)"],
 };
